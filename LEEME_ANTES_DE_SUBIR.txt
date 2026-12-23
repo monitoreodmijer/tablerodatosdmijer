@@ -1,0 +1,14 @@
+CARPETA PARA SUBIR A GITHUB
+
+Falta un archivo: data.enc.js (los datos cifrados con la contraseña).
+Para generarlo:
+  1. Abrí una consola en la carpeta "procesamiento" (barra de direcciones: cmd + Enter).
+  2. Ejecutá:  py encriptar_datos.py si tira error ejecutar py -m pip install cryptography previamente
+  3. Escribí la contraseña dos veces (no se ve mientras escribís).
+El programa guarda data.enc.js en esta carpeta automáticamente.
+
+Cuando esté data.enc.js, subí TODO el contenido de esta carpeta a la raíz del repositorio:
+  index.html, data.enc.js, geo.js, logos/ (con los dos logos), README.md y .gitignore
+Este archivo LEEME no hace falta subirlo.
+
+No subas nunca data.js (son los datos sin cifrar).

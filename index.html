@@ -175,6 +175,51 @@ footer{padding:16px 24px;color:var(--ink2);font-size:12px;border-top:1px solid v
 @media (max-width:900px){aside.side .brand{display:none}aside.side{padding-top:4px}}
 @media (max-width:600px){.brandbar{padding:10px 16px;gap:8px 12px}.brandbar .logo-dir{height:auto;width:100%;max-width:300px}.brandbar .logo-sip{height:44px}.brandbar .bt1{font-size:17px}.brandbar .bt2{font-size:11.5px}}
 
+
+/* ---- pestañas DEIS e informes ---- */
+.filters.off label{display:none}
+.inf-head{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin:0 0 14px}
+.inf-head .per{font-size:13px;color:var(--ink2)}
+.inf-meta{font-size:12px;color:var(--ink2);margin:0 0 16px}
+.inf-h{font-size:15px;font-weight:600;margin:26px 0 10px;padding-bottom:6px;border-bottom:2px solid var(--side-act)}
+.inf-h:first-of-type{margin-top:6px}
+.kv .val{font-size:24px}
+.kv .lab{min-height:0}
+.g3{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.minicard h4{margin:0 0 6px;font-size:14px;color:var(--total)}
+.minicard p{margin:0;font-size:13px;line-height:1.45}
+.card ul.lst{margin:4px 0 0;padding-left:18px;font-size:13px;line-height:1.5}
+.card ul.lst li{margin:2px 0}
+.inf-nota{font-size:13px;line-height:1.5;background:var(--chip);border-left:4px solid var(--accent);border-radius:8px;padding:10px 14px;margin:12px 0}
+.tscroll{overflow-x:auto}
+.ttxt th,.ttxt td{text-align:left}
+.ttxt td.num,.ttxt th.num{text-align:right}
+.tscroll td,.tscroll th{vertical-align:top}
+.segm{display:inline-flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-left:auto}
+.segm button{font:inherit;font-size:12px;border:0;background:var(--surface);color:var(--ink2);padding:5px 10px;cursor:pointer}
+.segm button[aria-pressed="true"]{background:var(--total);color:#fff}
+
+/* ---- menú desplegable por grupos ---- */
+nav.tabs .grpw{display:flex;flex-direction:column;gap:2px}
+nav.tabs .grp-btn{display:flex;align-items:center;gap:8px;width:100%;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--side-ink);opacity:.8;padding:12px 12px 8px;border-left:0;border-radius:8px;font-weight:600}
+nav.tabs .grp-btn:hover{opacity:1;background:rgba(255,255,255,.05)}
+nav.tabs .grp-btn .cnt{font-weight:400;opacity:.7;letter-spacing:0}
+nav.tabs .grp-btn .chev{margin-left:auto;transition:transform .15s;font-size:10px}
+nav.tabs .grp-btn[aria-expanded="true"] .chev{transform:rotate(90deg)}
+nav.tabs .grp-items{display:flex;flex-direction:column;gap:2px;padding-left:4px}
+nav.tabs .grp-items[hidden]{display:none}
+#menuBtn{display:none}
+@media (max-width:900px){
+  #menuBtn{display:flex;align-items:center;gap:8px;width:calc(100% - 24px);margin:4px 12px 8px;font:inherit;font-size:14px;font-weight:600;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:9px 12px;cursor:pointer;text-align:left}
+  #menuBtn .chev{margin-left:auto;transition:transform .15s}
+  #menuBtn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  #menuBtn .lbl{font-weight:400;opacity:.75;font-size:12px}
+  nav.tabs{flex-direction:column!important;overflow:visible!important;padding:0 10px 10px!important;max-height:70vh;overflow-y:auto!important}
+  nav.tabs[hidden]{display:none!important}
+  nav.tabs .grp-btn{display:flex!important}
+  nav.tabs .grp-items button{white-space:normal!important;border-bottom:0!important;border-left:3px solid transparent!important;border-radius:0 8px 8px 0!important;padding:9px 12px!important;font-size:14px!important}
+  nav.tabs .grp-items button[aria-selected="true"]{border-left-color:var(--side-act)!important}
+}
 /* ---- pantalla de acceso ---- */
 #acceso{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;
   background:linear-gradient(160deg,#1B475D 0%,#2b6276 55%,#8EBD9D 100%)}
@@ -213,7 +258,8 @@ footer{padding:16px 24px;color:var(--ink2);font-size:12px;border-top:1px solid v
 <div class="layout" style="display:none">
 <aside class="side">
   <div class="brand"><b>Tablero SIP</b><span>Dirección Materno Infanto Juvenil · Entre Ríos</span></div>
-  <nav class="tabs" role="tablist" id="tabs" aria-orientation="vertical"></nav>
+  <button type="button" id="menuBtn" aria-expanded="false" aria-controls="tabs"><span><span class="lbl">Secciones · </span><span id="menuCur"></span></span><span class="chev" aria-hidden="true">▾</span></button>
+  <nav class="tabs" id="tabs" aria-label="Secciones del tablero"></nav>
   <button type="button" class="salir" id="salir">Cerrar sesión</button>
 </aside>
 <div class="content">
@@ -224,7 +270,7 @@ footer{padding:16px 24px;color:var(--ink2);font-size:12px;border-top:1px solid v
 </div>
 <header>
   <h1 id="ttl">Resumen</h1>
-  <p>Indicadores perinatales de las maternidades públicas a partir del Sistema Informático Perinatal (SIP) · datos anonimizados y agregados</p>
+  <p id="ttlsub">Indicadores perinatales de las maternidades públicas a partir del Sistema Informático Perinatal (SIP) · datos anonimizados y agregados</p>
 </header>
 <div class="filters" id="filters">
   <label>Año<select id="fAnio"></select></label>
@@ -356,9 +402,10 @@ const SECS = [
  {id:'ssyr',t:'Posparto y SSyR',d:'Anticoncepción antes del egreso.'},
 ];
 const TABS = [
- {id:'resumen',t:'Resumen',g:'General'},{id:'juvenil',t:'Infanto juvenil',g:'General'},{id:'mapa',t:'Mapa',g:'General'},
+ {id:'resumen',t:'Resumen',g:'General'},{id:'juvenil',t:'Infanto juvenil',g:'General'},...(D.deis?[{id:'deis',t:'Embarazo adolescente: DEIS y SIP',g:'General'}]:[]),{id:'mapa',t:'Mapa',g:'General'},
  ...SECS.map(s=>({id:s.id,t:s.t,g:'Indicadores'})),
- {id:'abortos',t:'Atención de abortos',g:'Indicadores'},{id:'calidad',t:'Calidad del dato',g:'Datos'},{id:'metodo',t:'Metodología',g:'Datos'}
+ {id:'abortos',t:'Atención de abortos',g:'Indicadores'},{id:'calidad',t:'Calidad del dato',g:'Datos'},{id:'metodo',t:'Metodología',g:'Datos'},
+ ...((D.informes_areas&&D.informes_areas.informes)||[]).map(x=>({id:x.id,t:x.menu,g:D.informes_areas.grupo,inf:x}))
 ];
 const REGN = ['I','II','III','IV'];
 const rcol = r => css('--r'+r);           // color de cada región sanitaria
@@ -877,29 +924,159 @@ function tabMapa(root){
   if(sinv.length) side.append(el('p',{class:'sub',style:'margin-top:8px',text:'Sin dato o no publicado: '+sinv.join(', ')+'.'}));
 }
 
+
+/* ---------- Embarazo adolescente: DEIS y SIP ---------- */
+const nf = v => v==null?'–':v.toLocaleString('es-AR');
+const pf = (v,d=1) => v==null||!isFinite(v)?'–':v.toLocaleString('es-AR',{minimumFractionDigits:d,maximumFractionDigits:d});
+function sipAdol(y, ge){ let s=0; for(const r of D.rows){ if(r[0]===y && r[2]<100 && (ge==='all'?r[3]<=1:r[3]===ge)) s+=r[4]; } return s; }
+function kv(v,l,s){ return el('div',{class:'card kv'},el('div',{class:'lab',text:l}),el('div',{class:'val',text:v}),s?el('div',{class:'ref',text:s}):null); }
+function tabDeis(root){
+  const X=D.deis, Y=X.anios, last=Y[Y.length-1], first=Y[0];
+  const er=y=>X.er[y], pa=y=>X.pais[y];
+  root.append(el('p',{class:'muted',text:'Nacidos vivos de madres de 10 a 19 años según la DEIS (Ministerio de Salud de la Nación), comparados con los partos de adolescentes registrados en el SIP de las maternidades públicas de Entre Ríos.'}));
+  const g=el('div',{class:'grid g4'});
+  const vr=(er(last).total/er(first).total-1)*100, vp=(pa(last).total/pa(first).total-1)*100;
+  g.append(kv(nf(er(last).total),'Nacidos vivos de madres adolescentes en Entre Ríos · '+last+' (DEIS)',pf(vr)+' % respecto de '+first));
+  g.append(kv(nf(er(last).g1014),'De madres de 10 a 14 años · '+last+' (DEIS)',nf(er(first).g1014)+' en '+first));
+  g.append(kv(pf(er(last).total/pa(last).total*100)+' %','Peso de Entre Ríos en el total del país · '+last,pf(er(first).total/pa(first).total*100)+' % en '+first));
+  g.append(kv(pf(vp)+' %','Variación del total del país '+first+'–'+last,nf(pa(first).total)+' → '+nf(pa(last).total)));
+  root.append(g);
+
+  // DEIS vs SIP
+  let ge='all';
+  const c1=chartCard('ch_deis_sip','Entre Ríos: DEIS y SIP por año','Cantidades. DEIS: nacidos vivos por residencia de la madre, todos los subsectores. SIP: partos registrados en las 13 maternidades públicas.');
+  const seg=el('div',{class:'segm',role:'group','aria-label':'Grupo de edad'});
+  [['all','10–19'],[0,'10–14'],[1,'15–19']].forEach(([v,t])=>seg.append(el('button',{type:'button','aria-pressed':String(v===ge),text:t,onclick:e=>{ge=v;[...seg.children].forEach(b=>b.setAttribute('aria-pressed',String(b===e.target)));draw1();}})));
+  c1.querySelector('.tools').append(seg);
+  const box=el('div',{class:'tview'}); c1.append(box);
+  const tb=el('button',{class:'linkbtn',text:'Ver tabla',type:'button',onclick:()=>{box.classList.toggle('on');tb.textContent=box.classList.contains('on')?'Ocultar tabla':'Ver tabla';}});
+  c1.querySelector('.tools').append(tb);
+  const c2=chartCard('ch_deis_idx','Entre Ríos y el país: evolución (DEIS)','Índice '+first+' = 100: cuánto cambió la cantidad de nacidos vivos de madres de 10 a 19 años respecto de '+first+'.');
+  const gg=el('div',{class:'grid g2',style:'margin-top:16px'}); gg.append(c1,c2); root.append(gg);
+  function draw1(){
+    const key=ge==='all'?'total':(ge===0?'g1014':'g1519');
+    const dv=Y.map(y=>er(y)[key]), sv=Y.map(y=>sipAdol(y,ge));
+    mkChart('ch_deis_sip',{type:'bar',data:{labels:Y.map(String),datasets:[
+      {label:'DEIS · nacidos vivos (todos los subsectores)',data:dv,backgroundColor:css('--s2'),maxBarThickness:26,borderRadius:{topLeft:4,topRight:4},borderSkipped:'start'},
+      {label:'SIP · partos en maternidades públicas',data:sv,backgroundColor:css('--s1'),maxBarThickness:26,borderRadius:{topLeft:4,topRight:4},borderSkipped:'start'}]},
+      options:Object.assign(baseOpts(''),{plugins:Object.assign(baseOpts('').plugins,{tooltip:Object.assign(baseOpts('').plugins.tooltip,{callbacks:{
+        label:c=>c.dataset.label+': '+nf(c.raw), footer:it=>{const i=it[0].dataIndex;return 'SIP / DEIS: '+pf(sv[i]/dv[i]*100)+' %';}}})})})});
+    box.textContent=''; const t=el('table');
+    t.append(el('thead',{},el('tr',{},...['Año','DEIS (nacidos vivos)','SIP (partos públicos)','SIP / DEIS'].map(x=>el('th',{text:x})))));
+    const b=el('tbody'); Y.forEach((y,i)=>b.append(el('tr',{},...[String(y),nf(dv[i]),nf(sv[i]),pf(sv[i]/dv[i]*100)+' %'].map(x=>el('td',{text:x}))))); t.append(b); box.append(t);
+  }
+  draw1();
+  const ie=Y.map(y=>er(y).total/er(first).total*100), ip=Y.map(y=>pa(y).total/pa(first).total*100);
+  mkChart('ch_deis_idx',{type:'line',data:{labels:Y.map(String),datasets:[
+    {label:'Entre Ríos',data:ie,borderColor:css('--s1'),backgroundColor:css('--s1'),borderWidth:2,pointRadius:4,pointHoverRadius:6,tension:0},
+    {label:'Argentina',data:ip,borderColor:css('--s2'),backgroundColor:css('--s2'),borderWidth:2,pointRadius:4,pointHoverRadius:6,tension:0,borderDash:[6,4]}]},
+    options:Object.assign(baseOpts(''),{plugins:Object.assign(baseOpts('').plugins,{tooltip:Object.assign(baseOpts('').plugins.tooltip,{callbacks:{
+      label:c=>{const y=Y[c.dataIndex], n=c.datasetIndex===0?er(y).total:pa(y).total; return c.dataset.label+': '+pf(c.raw)+' ('+nf(n)+' nacidos vivos)';}}})})})});
+  tableToggle(c2,['Año','Entre Ríos','Argentina','Índice ER','Índice país','% de ER en el país'],
+    Y.map((y,i)=>[String(y),nf(er(y).total),nf(pa(y).total),pf(ie[i]),pf(ip[i]),pf(er(y).total/pa(y).total*100,2)+' %']));
+  // por edad simple
+  const c3=chartCard('ch_deis_edad','Entre Ríos: nacidos vivos de madres adolescentes por edad (DEIS)','Comparación de '+first+' y '+last+' por edad simple de la madre.');
+  root.append(el('div',{class:'grid',style:'margin-top:16px'},c3));
+  const ed=[10,11,12,13,14,15,16,17,18,19];
+  mkChart('ch_deis_edad',{type:'bar',data:{labels:ed.map(e=>e+' años'),datasets:[
+    {label:String(first),data:er(first).edad,backgroundColor:css('--s2'),maxBarThickness:24,borderRadius:{topLeft:4,topRight:4},borderSkipped:'start'},
+    {label:String(last),data:er(last).edad,backgroundColor:css('--s3'),maxBarThickness:24,borderRadius:{topLeft:4,topRight:4},borderSkipped:'start'}]},options:baseOpts('')});
+  tableToggle(c3,['Edad',...Y.map(String)],ed.map((e,i)=>[e+' años',...Y.map(y=>nf(er(y).edad[i]))]));
+  root.append(el('div',{class:'inf-nota'},el('b',{text:'Cómo leer la comparación. '}),
+    'Las dos fuentes no miden lo mismo: la DEIS cuenta nacidos vivos de madres residentes en Entre Ríos, en hospitales públicos y privados (un parto gemelar suma dos); el SIP cuenta partos ocurridos en las 13 maternidades públicas, sin importar la residencia, e incluye nacimientos sin vida. Además, algunos hospitales tienen meses sin cargar en el SIP (ver Calidad del dato). Por eso la relación SIP/DEIS es una aproximación del peso del sector público y de la cobertura del registro, no una medida exacta. La DEIS publica hasta '+last+'; '+LASTY+' sólo tiene datos SIP.'));
+  root.append(el('p',{class:'sub',style:'margin-top:8px',text:'Fuente: DEIS, Ministerio de Salud de la Nación · Nacidos vivos de madres adolescentes según edad, por jurisdicción de residencia de la madre ('+X.archivo+'). SIP, maternidades públicas de Entre Ríos.'}));
+}
+
+/* ---------- Informes de áreas ---------- */
+const PAL = ['--s1','--s2','--s3','--s4'];
+function tabInforme(x, root){
+  root.append(el('div',{class:'inf-head'},el('span',{class:'per',text:x.titulo+' · '+x.periodo})));
+  const meta=[]; if(x.equipo) meta.push(x.equipo); if(x.fuente) meta.push('Fuentes: '+x.fuente);
+  meta.push('Contenido tomado de la presentación de balance del área ('+x.archivo+').');
+  root.append(el('p',{class:'inf-meta',text:meta.join(' ')}));
+  let nc=0;
+  x.bloques.forEach(b=>{
+    if(b.t==='h') root.append(el('h3',{class:'inf-h',text:b.x}));
+    else if(b.t==='nota') root.append(el('div',{class:'inf-nota',text:b.x}));
+    else if(b.t==='kpis'){ const g=el('div',{class:'grid g4'}); b.items.forEach(([v,l,s])=>g.append(kv(v,l,s))); root.append(g); }
+    else if(b.t==='cards'){ const g=el('div',{class:'grid g3',style:'margin:8px 0'}); b.items.forEach(([t,p])=>g.append(el('div',{class:'card minicard'},el('h4',{text:t}),el('p',{text:p})))); root.append(g); }
+    else if(b.t==='lista'){ const c=el('div',{class:'card',style:'margin:8px 0'}); if(b.titulo) c.append(el('h3',{text:b.titulo})); const u=el('ul',{class:'lst'}); b.items.forEach(i=>u.append(el('li',{text:i}))); c.append(u); root.append(c); }
+    else if(b.t==='tabla'){ const c=el('div',{class:'card',style:'margin:8px 0'}); if(b.titulo) c.append(el('h3',{text:b.titulo})); if(b.sub) c.append(el('p',{class:'sub',text:b.sub}));
+      const isn=j=>b.rows.every(r=>/^[\d.,\s%–-]*$/.test(r[j]||'')); const nc2=b.cols.map((_,j)=>isn(j)&&j>0);
+      const t=el('table',{class:'ttxt'}); t.append(el('thead',{},el('tr',{},...b.cols.map((h,j)=>el('th',{text:h,class:nc2[j]?'num':''})))));
+      const body=el('tbody'); b.rows.forEach(r=>{ const tr=el('tr',{},...r.map((v,j)=>el('td',{text:v,class:nc2[j]?'num':''}))); if(/^total$/i.test(r[1]||'')||/^total$/i.test(r[0]||'')) tr.style.fontWeight='600'; body.append(tr); }); t.append(body);
+      c.append(el('div',{class:'tscroll'},t)); root.append(c); }
+    else if(b.t==='bar'||b.t==='line'){
+      const id='ch_'+x.id+'_'+(nc++); const many=b.horiz&&b.labels.length>5;
+      const c=chartCard(id,b.titulo,b.sub||'',many); c.style.margin='8px 0';
+      if(b.horiz) c.querySelector('.chartbox').style.height=Math.max(160,b.labels.length*(b.stack?34:(b.series.length>1?18*b.series.length+16:30))+70)+'px';
+      root.append(c);
+      const u=b.unidad||'', single=b.series.length===1;
+      const ds=b.series.map((s,i)=>{ const col=css(s.c||PAL[i%PAL.length]);
+        return b.t==='line'?{label:s.n,data:s.v,borderColor:col,backgroundColor:col,borderWidth:2,pointRadius:4,pointHoverRadius:6,tension:0}
+          :{label:s.n,data:s.v,backgroundColor:col,maxBarThickness:b.horiz?22:34,borderRadius:b.stack?0:(b.horiz?{topRight:4,bottomRight:4}:{topLeft:4,topRight:4}),borderSkipped:'start',borderColor:css('--surface'),borderWidth:b.stack?{right:b.horiz?2:0,top:b.horiz?0:2}:0}; });
+      const o=baseOpts(u);
+      if(single) o.plugins.legend={display:false};
+      o.plugins.tooltip.callbacks={label:c=>(single?'':c.dataset.label+': ')+(typeof c.raw==='number'?c.raw.toLocaleString('es-AR',{maximumFractionDigits:1}):c.raw)+(u?' '+u:'')};
+      if(b.t==='line'){ o.scales.y.beginAtZero=true; }
+      if(b.horiz){ o.indexAxis='y'; const xs=o.scales.x, ys=o.scales.y; o.scales={x:Object.assign({},ys,{beginAtZero:true}),y:Object.assign({},xs,{grid:{display:false}})}; o.interaction={mode:'nearest',axis:'y',intersect:false}; }
+      if(b.stack){ o.scales.x.stacked=true; o.scales.y.stacked=true; if(u==='%') (b.horiz?o.scales.x:o.scales.y).max=100; }
+      mkChart(id,{type:b.t,data:{labels:b.labels,datasets:ds},options:o});
+      tableToggle(c,['',...b.series.map(s=>s.n)],b.labels.map((l,i)=>[l,...b.series.map(s=>s.v[i]==null?'–':s.v[i].toLocaleString('es-AR',{maximumFractionDigits:1})+(u?' '+u:''))]));
+    }
+  });
+}
+
 /* ---------- render ---------- */
 function render(){
   if(window._map){ window._map.remove(); window._map=null; }
   const nav=document.getElementById('tabs'); nav.textContent='';
-  let lastG=null;
-  TABS.forEach(t=>{ if(t.g!==lastG){ nav.append(el('div',{class:'grp',text:t.g})); lastG=t.g; }
-    nav.append(el('button',{role:'tab','aria-selected':String(S.tab===t.id),text:t.t,onclick:()=>{S.tab=t.id;render();window.scrollTo(0,0);}})); });
+  const grupos=[...new Set(TABS.map(t=>t.g))];
+  const gAct=TABS.find(t=>t.id===S.tab).g;
+  if(!S.open) S.open={};
+  S.open[gAct]=true;
+  const mob=matchMedia('(max-width:900px)').matches;
+  grupos.forEach((gn,gi)=>{
+    const items=TABS.filter(t=>t.g===gn), abierto=!!S.open[gn], idg='grp_'+gi;
+    const w=el('div',{class:'grpw'});
+    const hb=el('button',{type:'button',class:'grp-btn','aria-expanded':String(abierto),'aria-controls':idg,
+      onclick:()=>{ S.open[gn]=!S.open[gn]; hb.setAttribute('aria-expanded',String(S.open[gn])); box.hidden=!S.open[gn]; }},
+      el('span',{text:gn}),el('span',{class:'cnt',text:'('+items.length+')'}),el('span',{class:'chev','aria-hidden':'true',text:'▶'}));
+    const box=el('div',{class:'grp-items',id:idg}); box.hidden=!abierto;
+    items.forEach(t=>box.append(el('button',{type:'button','aria-selected':String(S.tab===t.id),'aria-current':S.tab===t.id?'page':'false',text:t.t,
+      onclick:()=>{S.tab=t.id; S.menu=false; render(); window.scrollTo(0,0);}})));
+    w.append(hb,box); nav.append(w);
+  });
+  const mb=document.getElementById('menuBtn');
+  document.getElementById('menuCur').textContent=TABS.find(t=>t.id===S.tab).t;
+  mb.setAttribute('aria-expanded',String(!!S.menu));
+  nav.hidden = mob && !S.menu;
+  mb.onclick=()=>{ S.menu=!S.menu; mb.setAttribute('aria-expanded',String(S.menu)); nav.hidden=!S.menu; };
   document.getElementById('ttl').textContent=TABS.find(t=>t.id===S.tab).t;
-  if(matchMedia('(max-width:900px)').matches){ const b=nav.querySelector('[aria-selected="true"]'); if(b) b.scrollIntoView({inline:'center',block:'nearest'}); }
   const main=document.getElementById('main'); Object.values(charts).forEach(c=>c.destroy()); for(const k in charts) delete charts[k];
   main.textContent='';
   const sec=el('section',{class:'tab active'}); main.append(sec);
+  const sinFiltro = S.tab==='deis' || !!TABS.find(t=>t.id===S.tab).inf;
+  document.getElementById('filters').classList.toggle('off',sinFiltro);
+  const tinf=TABS.find(t=>t.id===S.tab).inf;
+  document.getElementById('ttlsub').textContent = tinf ? (D.informes_areas.grupo+' · '+tinf.titulo+' · Dirección Materno Infanto Juvenil') :
+     S.tab==='deis' ? 'Nacidos vivos de madres adolescentes (DEIS) y partos de adolescentes en maternidades públicas (SIP)' :
+     'Indicadores perinatales de las maternidades públicas a partir del Sistema Informático Perinatal (SIP) · datos anonimizados y agregados';
   const note=document.getElementById('fNote');
   note.textContent = S.tab==='juvenil' ? 'En esta pestaña el filtro de edad no se aplica: se comparan todos los grupos.' :
-                     S.tab==='calidad' ? 'Calidad del dato se muestra por año; con "todos" se usa '+LASTY+'.' : '';
+                     S.tab==='calidad' ? 'Calidad del dato se muestra por año; con "todos" se usa '+LASTY+'.' :
+                     sinFiltro ? 'Los filtros no se aplican en esta pestaña.' : '';
   if(S.tab==='resumen') tabResumen(sec);
   else if(S.tab==='juvenil') tabJuvenil(sec);
   else if(S.tab==='abortos') tabAbortos(sec);
   else if(S.tab==='calidad') tabCalidad(sec);
   else if(S.tab==='mapa') tabMapa(sec);
   else if(S.tab==='metodo') tabMetodo(sec);
+  else if(S.tab==='deis') tabDeis(sec);
+  else if(TABS.find(t=>t.id===S.tab).inf) tabInforme(TABS.find(t=>t.id===S.tab).inf,sec);
   else sectionTab(S.tab,sec);
 }
+matchMedia('(max-width:900px)').addEventListener('change',e=>{ document.getElementById('tabs').hidden = e.matches && !S.menu; });
 initFilters();
 document.getElementById('foot').textContent='Fuente: SIP, maternidades públicas de Entre Ríos. Procesamiento: datos anonimizados y agregados (generado '+D.generado+'). * Año en curso, datos parciales.';
 render();

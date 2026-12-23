@@ -78,6 +78,22 @@ Los totales de "partos informados" por año y región sanitaria (gráfico de la 
 leen automáticamente de la tabla `Año | Total Partos SIP | Región I…IV` (Hoja2) del informe
 provincial más reciente (`informe Partos por mes efector y region AAAA.xlsx`).
 
+## Embarazo adolescente (DEIS) e informes de áreas
+
+**DEIS.** La pestaña *Embarazo adolescente: DEIS y SIP* lee el archivo
+`deis_embarazo_adolescente_argentina_AAAA-AAAA.xlsx` de la carpeta principal (una hoja por año, con la
+tabla de nacidos vivos de madres de 10 a 19 años por jurisdicción). Para sumar un año nuevo, agregá la
+hoja al archivo (o reemplazalo por uno con el mismo formato de nombre) y volvé a correr
+`python build_data.py` y `python encriptar_datos.py`. Si sólo cambió la DEIS o los informes, alcanza con
+`python extras.py` (actualiza `data.js` sin reprocesar el SIP) seguido de `python encriptar_datos.py`.
+
+**Informes de áreas.** Las pestañas del grupo *Informes de áreas 2026* se arman con
+`procesamiento/informes_2026.json`, que contiene el contenido de las presentaciones de balance de la
+carpeta `informes por area 2026` (cifras, tablas, gráficos y textos). Para corregir un dato, editá
+`informes_2026_src.py` y ejecutá `python informes_2026_src.py` (regenera el JSON); después
+`python extras.py` y `python encriptar_datos.py`. Como el contenido va dentro de los datos cifrados,
+también queda protegido por la contraseña.
+
 ## Protección de datos
 
 - Acceso con contraseña y datos cifrados (ver *Acceso con contraseña*).
